@@ -79,3 +79,9 @@ Skill 需要官方 getnote 命令行工具，由 AI 平台按它的安装确认�
 ## License
 
 MIT
+
+## compact 精简模式（候选版本）
+
+列表、搜索和批量读取新增显式 `response_mode: "compact"`（OpenClaw 使用对应 CLI 参数）。服务须已声明 `response.compact.v1`；否则报能力不支持，不自动回退到完整结果。旧默认调用、授权和工具名称不变。搜索先取 400 字符片段，必要时列 10 条候选，相关笔记按 8000 字符预算批读；待读长文走目录和分段。
+
+版本改动见 [CHANGELOG.md](CHANGELOG.md)。
