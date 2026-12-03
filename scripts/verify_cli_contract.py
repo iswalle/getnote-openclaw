@@ -189,8 +189,18 @@ for alias, canonical in aliases.items():
         fail(f"alias {alias!r} points to unknown command {canonical!r}")
 
 main_text = MAIN_SKILL.read_text(encoding="utf-8")
-if "version: 2.6.1" not in main_text:
-    fail("main Skill must expose version 2.6.1")
+for path, heading in (
+    (MAIN_SKILL, "## 首次连接"),
+    (ROOT / "references" / "auth.md", "## 首次连接"),
+):
+    text = path.read_text(encoding="utf-8")
+    if heading not in text:
+        fail(f"{path.name} is missing its first-connection workflow")
+    connection = text.split(heading, 1)[1].split("\n## ", 1)[0]
+    if re.search(r"^\d+\. .*`getnote (?:setup|update)(?:[ `])", connection, re.MULTILINE):
+        fail(f"{path.name} first-connection steps must not install or synchronize other Skills")
+if "version: 2.6.2" not in main_text:
+    fail("main Skill must expose version 2.6.2")
 if "/open/api/" in main_text:
     fail("main Skill must not contain OpenAPI paths")
 for required in (
