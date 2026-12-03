@@ -12,10 +12,11 @@
 按顺序执行，已经满足的步骤直接跳过：
 
 1. 用 `command -v getnote` 检查官方 CLI。缺失时调用平台根据 `SKILL.md` frontmatter 提供的 `@getnote/cli` 安装流程；不要让用户选择安装方式，不查找或运行 `scripts/install.sh`。
-2. 执行 `getnote setup`，让 CLI 检测本机 AI、同步五个领域 Skill 并引导授权。独立聚合 Skill 仍由 ClawHub/OpenClaw 管理，不由 CLI 覆盖。
-3. 执行 `getnote version` 和 `getnote auth status`。未登录时运行 `getnote auth login`，让用户只在浏览器中确认，不索要 API Key、Cookie 或 Authorization。
-4. 执行 `getnote doctor -o json`。只有退出码为 0、`diagnostics_completed=true` 且 `ready=true`，才能宣布连接完成；先处理 `issues[].blocking=true`，再按 `next_actions[]` 修复。
-5. 先用 `getnote notes --limit 1 -o json` 做无写入验收。只有用户同意创建测试内容时，才保存测试笔记。
+2. 执行 `getnote version` 和 `getnote auth status`。未登录时运行 `getnote auth login`，让用户只在浏览器中确认，不索要 API Key、Cookie 或 Authorization。
+3. 执行 `getnote doctor -o json`。只有退出码为 0、`diagnostics_completed=true` 且 `ready=true`，才能宣布连接完成；先处理 `issues[].blocking=true`。`next_actions[]` 中涉及安装、更新或本地文件变更的动作，须先说明影响并取得用户同意，不能因诊断建议而自动执行。
+4. 先用 `getnote notes --limit 1 -o json` 做无写入验收。只有用户同意创建测试内容时，才保存测试笔记。
+
+账号登录、查询或连接诊断不包含向其他 AI 平台安装或同步 Skill 的授权，不执行 `getnote setup`。本独立 Skill 已随包提供五份领域参考，直接按需读取即可。只有用户明确要求为指定本机 AI 安装或同步领域 Skill 时，说明目标平台及将写入的内容，取得同意后才运行 `getnote setup`；CLI 不覆盖由 ClawHub/OpenClaw 管理的独立 Skill。
 
 ## 日常路由
 
@@ -26,7 +27,7 @@
 | 退出登录 | `getnote auth logout` |
 | 诊断连接 | `getnote doctor -o json` |
 | 查看 CLI 能力契约 | `getnote capabilities -o json` |
-| 为本机 AI 同步领域 Skill | `getnote setup` |
+| 已明确同意为指定本机 AI 同步领域 Skill | `getnote setup` |
 | 查看开放平台调用额度 | `getnote quota -o json` |
 | 查看版本 | `getnote version` |
 | 检查升级 | `getnote update --check` |
