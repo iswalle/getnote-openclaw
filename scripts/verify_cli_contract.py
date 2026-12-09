@@ -199,8 +199,8 @@ for path, heading in (
     connection = text.split(heading, 1)[1].split("\n## ", 1)[0]
     if re.search(r"^\d+\. .*`getnote (?:setup|update)(?:[ `])", connection, re.MULTILINE):
         fail(f"{path.name} first-connection steps must not install or synchronize other Skills")
-if "version: 2.7.0" not in main_text:
-    fail("main Skill must expose version 2.7.0")
+if "version: 2.7.1" not in main_text:
+    fail("main Skill must expose version 2.7.1")
 if "/open/api/" in main_text:
     fail("main Skill must not contain OpenAPI paths")
 for required in (
