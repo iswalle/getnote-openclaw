@@ -1,6 +1,6 @@
 ---
 name: getnote
-version: 2.6.3
+version: 2.7.0
 description: 通过官方 getnote CLI 连接得到大脑，完成浏览器授权、连接诊断、CLI 升级，以及保存、查询、搜索和管理真实笔记。用户要按录音台或录音卡来源找笔记、保存链接/图片、上传文件到知识库、查询文件限制、读取标记/发芽报告/时间线、整理知识库/文件夹、订阅博主、管理标签，或明确要求登录、诊断或升级时使用；不会自行安装或更新 Skill。
 metadata:
   openclaw:
@@ -130,3 +130,9 @@ CLI 提供 `--response-mode compact` 且服务声明 `response.compact.v1` 时�
 1. 按 `references/auth.md` 执行 `getnote update`，升级 CLI、同步 CLI 随附的五个领域 Skill 并完成诊断。
 2. 使用 ClawHub/OpenClaw 的宿主流程检查并更新当前独立 Skill；平台需要用户确认时，只提供唯一必要的确认动作。
 3. 本 Skill 不通过 CLI、npm 或下载脚本覆盖自身文件。
+
+## 画像、记忆统计与追加进展
+
+用户问“你了解我吗”，按 references/auth.md 读取已有个人画像；问“我记了多少”读取独立的记忆统计。两者分开授权，不把 AI 画像当事实，不把学习留痕总量说成笔记数。
+
+“把这段进展补到周报”按 references/note.md 先确认目标、数字版本与新增内容，再安全追加；“找标题包含周报、带工作标签的笔记”按 references/search.md 与 references/tag.md 查询真实标签 ID，保留分页条件。以上能力需 CLI 1.14.0 或更新版本，并核对 capabilities 和真实接口；旧命令保持兼容。
