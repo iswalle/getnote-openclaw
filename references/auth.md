@@ -54,7 +54,7 @@
 
 ## CLI 更新闭环
 
-用户说“更新得到大脑”已经构成完整更新授权，不要求用户选择内部组件：
+用户明确要求更新得到大脑时，执行前说明将升级官方 CLI、同步其随附的五个得到大脑领域 Skill，并完成诊断；不修改无关 Skill。仅要求更新当前独立 Skill 时走宿主更新，不执行下面的 CLI 更新。
 
 1. 执行 `getnote update --check`，随后执行 `getnote update`；默认流程会升级 CLI、同步五个领域 Skill 并运行 doctor。
 2. 如果 CLI 明确要求由宿主或包管理器完成升级，使用平台声明的 `@getnote/cli` 安装流程，不下载或执行本地脚本。
@@ -90,7 +90,7 @@
 
 ## 个人画像与记忆统计
 
-需要了解个人背景时用 `getnote user profile -o json` 读取已有「小步眼中的你」，需要 user.profile.read；不生成或刷新。画像是 AI 总结，不是事实；相关部分才引用，用户最新陈述优先，写进可发送的话术前先核实。会员和非会员均可按授权读取已有画像，is_member 仅为信息，不作为读取门槛；不会生成或刷新画像。profile_available=false 时按 not_generated、generating、error 等实际原因说明；若旧服务仍返回 not_member，说明服务策略尚未同步，不自行判断用户需要购买会员。，不搜笔记拼凑画像，也不自动引导购买。
+用户明确要求读取得到大脑已有画像或使用其中背景时用 `getnote user profile -o json` 读取已有「小步眼中的你」，需要 user.profile.read；不生成或刷新。画像是 AI 总结，不是事实；相关部分才引用，用户最新陈述优先，写进可发送的话术前先核实。会员和非会员均可按授权读取已有画像，is_member 仅为信息，不作为读取门槛；不会生成或刷新画像。profile_available=false 时按 not_generated、generating、error 等实际原因说明；若旧服务仍返回 not_member，说明服务策略尚未同步，不自行判断用户需要购买会员。不搜笔记拼凑画像，也不自动引导购买。
 
 用户明确问笔记数或各来源内容数量时用 `getnote user memory-assets -o json`，需要 user.memory.stats.read，与画像分开授权。笔记数用 note；total 是学习留痕，不是笔记数也不是各项之和；knowledge 是知识库内容条数，dedao 是学习记录，recorder 是录音卡笔记。has_dedao=false 表示未绑定；读取失败不能当零。旧 OAuth 仅在实际需要新能力且缺权限时补授权，原有权限不变。不接受指定其他用户 ID。
 
