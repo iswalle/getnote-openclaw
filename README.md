@@ -1,4 +1,4 @@
-# 得到大脑（原 Get 笔记）Skill
+# 得到大脑 Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
