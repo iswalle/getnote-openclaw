@@ -199,8 +199,8 @@ for path, heading in (
     connection = text.split(heading, 1)[1].split("\n## ", 1)[0]
     if re.search(r"^\d+\. .*`getnote (?:setup|update)(?:[ `])", connection, re.MULTILINE):
         fail(f"{path.name} first-connection steps must not install or synchronize other Skills")
-if "version: 2.7.2" not in main_text:
-    fail("main Skill must expose version 2.7.2")
+if "version: 2.8.0" not in main_text:
+    fail("main Skill must expose version 2.8.0")
 if "/open/api/" in main_text:
     fail("main Skill must not contain OpenAPI paths")
 for required in (
@@ -279,6 +279,9 @@ for reference_path in DOMAIN_REFERENCES:
         tokens = match.group(1).split()
         if not tokens or tokens[0].startswith(("<", "--")):
             continue
+        # The Skill checks capabilities before offering this newer command.
+        if tokens[:2] == ["user", "generate-profile"] and "user generate-profile" not in available:
+            continue
         for length in range(min(3, len(tokens)), 0, -1):
             candidate = " ".join(tokens[:length])
             canonical = aliases.get(candidate, candidate)
@@ -306,6 +309,10 @@ for command in sorted(mentioned):
     result = run(*command.split(), "--help")
     if result.returncode != 0:
         fail(f"{command} --help exited {result.returncode}: {result.stdout.strip()}")
+    if command == "user generate-profile" and (
+        confirmation_flags.get(command) != "--yes" or "--yes" not in result.stdout
+    ):
+        fail("profile generation must expose the --yes confirmation flag")
     if "Usage:" not in result.stdout or "-h, --help" not in result.stdout:
         fail(f"{command} has incomplete help")
 

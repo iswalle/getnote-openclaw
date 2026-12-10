@@ -1,4 +1,4 @@
-# 得到大脑（原 Get 笔记）Skill
+# 得到大脑 Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
@@ -96,6 +96,8 @@ MIT
 旧授权和原有工具继续可用，只有使用新能力且缺少权限时才补授权。客户端更新不等于 WorkBuddy 平台已审核或移动端已完成真机验收。
 
 ## 画像和数量统计怎么用
+
+- “帮我生成小步眼中的你。” → 用户明确要求或确认后，用 `getnote user generate-profile --yes -o json` 申请首次生成，沿用画像权限。处理中可过几分钟再来查看。
 
 ### 怎么用这两项能力
 
